@@ -11,6 +11,21 @@
 }
 
 .experience-card {
+	@media (min-width: 992px) {
+		cursor: pointer;
+		border: 1px solid transparent;
+		border-radius: 5px;
+
+		&:hover {
+			border-color: inherit;
+			background-color: rgba(0, 0, 0, 0.2);
+
+			.link-icon {
+				animation: linkIconAnimation 0.1s ease-out forwards;
+			}
+		}
+	}
+
 	.experience-period {
 		white-space: nowrap;
 	}
