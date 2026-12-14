@@ -94,16 +94,16 @@ $light-warn: (
 	)
 );
 
-$light-theme-primary: mat.define-palette($light-primary);
-$light-theme-accent: mat.define-palette($light-accent);
-$light-theme-warn: mat.define-palette($light-warn);
+$light-theme-primary: mat.m2-define-palette($light-primary);
+$light-theme-accent: mat.m2-define-palette($light-accent);
+$light-theme-warn: mat.m2-define-palette($light-warn);
 
-$light-theme: mat.define-light-theme((
+$light-theme: mat.m2-define-light-theme((
 	color: (
 		primary: $light-theme-primary,
 		accent: $light-theme-accent,
 		warn: $light-theme-warn,
 	),
-	typography: mat.define-typography-config(),
+	typography: mat.m2-define-typography-config(),
 	density: 0,
 ));

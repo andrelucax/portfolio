@@ -12,7 +12,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { HomeComponent } from './components/home/home.component';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MatMenuModule } from '@angular/material/menu';
 import { SvgIconStartupService } from './services/svg-icon-startup.service';
@@ -37,14 +37,12 @@ export function HttpLoaderFactory(http: HttpClient) {
 		ExperienceComponent,
 		AndreBotDialogComponent,
 	],
-	imports: [
-		BrowserModule,
+	bootstrap: [AppComponent], imports: [BrowserModule,
 		AppRoutingModule,
 		MatSidenavModule,
 		MatToolbarModule,
 		MatButtonModule,
 		MatIconModule,
-		HttpClientModule,
 		MatMenuModule,
 		MatChipsModule,
 		MatDialogModule,
@@ -54,29 +52,27 @@ export function HttpLoaderFactory(http: HttpClient) {
 				useFactory: HttpLoaderFactory,
 				deps: [HttpClient],
 			},
-		}),
-	],
-	providers: [
-		provideAnimationsAsync(),
-		{
-			provide: APP_INITIALIZER,
-			useFactory: (s: SvgIconStartupService) => () => s.init(),
-			deps: [SvgIconStartupService],
-			multi: true,
-		},
-		{
-			provide: APP_INITIALIZER,
-			useFactory: (s: TranslateStartupService) => () => s.init(),
-			deps: [TranslateStartupService],
-			multi: true,
-		},
-		{
-			provide: APP_INITIALIZER,
-			useFactory: (s: ConsoleGreetingsService) => () => s.init(),
-			deps: [ConsoleGreetingsService],
-			multi: true,
-		},
-	],
-	bootstrap: [AppComponent]
+		})], providers: [
+			provideAnimationsAsync(),
+			{
+				provide: APP_INITIALIZER,
+				useFactory: (s: SvgIconStartupService) => () => s.init(),
+				deps: [SvgIconStartupService],
+				multi: true,
+			},
+			{
+				provide: APP_INITIALIZER,
+				useFactory: (s: TranslateStartupService) => () => s.init(),
+				deps: [TranslateStartupService],
+				multi: true,
+			},
+			{
+				provide: APP_INITIALIZER,
+				useFactory: (s: ConsoleGreetingsService) => () => s.init(),
+				deps: [ConsoleGreetingsService],
+				multi: true,
+			},
+			provideHttpClient(withInterceptorsFromDi()),
+		]
 })
 export class AppModule { }
