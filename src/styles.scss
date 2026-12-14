@@ -19,6 +19,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 }
 
 // Apply the dark theme by default
+@include mat.all-component-bases($dark-theme);
 @include mat.all-component-colors($dark-theme);
 @include theme-utilities($dark-theme);
 
