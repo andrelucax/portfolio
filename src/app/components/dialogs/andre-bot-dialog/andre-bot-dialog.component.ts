@@ -1,9 +1,10 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 
 @Component({
-  selector: 'app-andre-bot-dialog',
-  templateUrl: './andre-bot-dialog.component.html',
-  styleUrl: './andre-bot-dialog.component.scss'
+    selector: 'app-andre-bot-dialog',
+    templateUrl: './andre-bot-dialog.component.html',
+    styleUrl: './andre-bot-dialog.component.scss',
+    standalone: false
 })
 export class AndreBotDialogComponent implements OnInit {
 

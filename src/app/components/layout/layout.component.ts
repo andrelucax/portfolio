@@ -9,9 +9,10 @@ import { TranslateService } from '@ngx-translate/core';
 const widthThreshold: number = 767;
 
 @Component({
-	selector: 'app-layout',
-	templateUrl: './layout.component.html',
-	styleUrl: './layout.component.scss'
+    selector: 'app-layout',
+    templateUrl: './layout.component.html',
+    styleUrl: './layout.component.scss',
+    standalone: false
 })
 export class LayoutComponent implements OnInit {
 
