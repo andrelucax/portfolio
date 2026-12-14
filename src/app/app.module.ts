@@ -19,7 +19,7 @@ import { SvgIconStartupService } from './services/svg-icon-startup.service';
 import { TranslateStartupService } from './services/translate-startup.service';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { MatChipsModule } from '@angular/material/chips';
-import { ConsoleGreetingsService } from './services/console-greetings.service'; 3
+import { ConsoleGreetingsService } from './services/console-greetings.service';
 import { MatDialogModule } from '@angular/material/dialog';
 import { AndreBotDialogComponent } from './components/dialogs/andre-bot-dialog/andre-bot-dialog.component';
 
