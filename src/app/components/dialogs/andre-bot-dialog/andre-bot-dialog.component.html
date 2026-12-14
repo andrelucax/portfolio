@@ -1,61 +1,69 @@
 <div class="chat">
-	<mat-toolbar color="primary" class="p-0">
-		<img class="photo m-3" src="/assets/img/andrelucax.jpg" alt="André Bot">
-		<div class="d-flex flex-column justify-content-center">
-			<h5 class="mb-0">{{'components.dialogs.andre-bot-dialog.andre-bot' | translate}}</h5>
-			<span>{{'components.dialogs.andre-bot-dialog.ask-me-a-question' | translate}}</span>
-		</div>
-		<mat-button class="close-button me-3" mat-button-icon mat-dialog-close>
-			<mat-icon>close</mat-icon>
-		</mat-button>
-	</mat-toolbar>
-	<div #content class="content p-2 d-flex flex-column">
-		@for (m of messages; track $index) {
-			@if (m.answer) {
+  <mat-toolbar color="primary" class="p-0">
+    <img class="photo m-3" src="/assets/img/andrelucax.jpg" alt="André Bot">
+    <div class="d-flex flex-column justify-content-center">
+      <h5 class="mb-0">{{'components.dialogs.andre-bot-dialog.andre-bot' | translate}}</h5>
+      <span>{{'components.dialogs.andre-bot-dialog.ask-me-a-question' | translate}}</span>
+    </div>
+    <mat-button class="close-button me-3" mat-button-icon mat-dialog-close>
+      <mat-icon>close</mat-icon>
+    </mat-button>
+  </mat-toolbar>
+  <div #content class="content p-2 d-flex flex-column">
+    @for (m of messages; track $index) {
+      @if (m.answer) {
 				<ng-container *ngTemplateOutlet="answerMessage; context: {
 					translationKey: m.translationKey,
 					translationArguments: m.translationArguments,
 				}"></ng-container>
-			}
-			@if (!m.answer) {
+      }
+      @if (!m.answer) {
 				<ng-container *ngTemplateOutlet="questionMessage; context: {
 					translationKey: m.translationKey,
 					translationArguments: m.translationArguments,
 				}"></ng-container>
-			}
-		}
-		@if (!isAnswering) {
-			@if (optionType == OptionsTypes.Default) {
+      }
+    }
+    @if (!isAnswering) {
+      @if (optionType == OptionsTypes.Default) {
 				<ng-container *ngTemplateOutlet="questionOption; context: {
 					type: QuestionOptionTypes.Hello
 				}"></ng-container>
 				<ng-container *ngTemplateOutlet="questionOption; context: {
 					type: QuestionOptionTypes.Hire
 				}"></ng-container>
-			}
-			@if (optionType == OptionsTypes.Contact) {
+      }
+      @if (optionType == OptionsTypes.Contact) {
 				<ng-container *ngTemplateOutlet="questionOption; context: {
 					type: QuestionOptionTypes.Message
 				}"></ng-container>
 				<ng-container *ngTemplateOutlet="questionOption; context: {
 					type: QuestionOptionTypes.Options
 				}"></ng-container>
-			}
-		}
-	</div>
+      }
+    }
+  </div>
 </div>
 
 <ng-template #answerMessage let-translationKey="translationKey" let-translationArguments="translationArguments">
-	<span class="p-3 message bg-primary-light">{{translationKey | translate:translationArguments}}</span>
+  <span class="p-3 message bg-primary-light">{{translationKey | translate:translationArguments}}</span>
 </ng-template>
 
 <ng-template #questionMessage let-translationKey="translationKey" let-translationArguments="translationArguments">
-	<span class="p-3 message question-message bg-primary-dark text-white">{{translationKey | translate:translationArguments}}</span>
+  <span class="p-3 message question-message bg-primary-dark text-white">{{translationKey | translate:translationArguments}}</span>
 </ng-template>
 
 <ng-template #questionOption let-type="type">
-	<span *ngIf="type == QuestionOptionTypes.Hello" [class]="questionOptionClasses" (click)="hello()">{{'components.dialogs.andre-bot-dialog.just-saying-hello' | translate}}</span>
-	<span *ngIf="type == QuestionOptionTypes.Hire" [class]="questionOptionClasses" (click)="hire()">{{'components.dialogs.andre-bot-dialog.we-like-to-hire-you' | translate}}</span>
-	<span *ngIf="type == QuestionOptionTypes.Message" [class]="questionOptionClasses" (click)="sendMessage()">{{'components.dialogs.andre-bot-dialog.send-a-message' | translate}}</span>
-	<span *ngIf="type == QuestionOptionTypes.Options" [class]="questionOptionClasses" (click)="showOptions()">{{'components.dialogs.andre-bot-dialog.see-other-options' | translate}}</span>
+  @if (type == QuestionOptionTypes.Hello) {
+    <span [class]="questionOptionClasses" (click)="hello()">{{'components.dialogs.andre-bot-dialog.just-saying-hello' | translate}}</span>
+  }
+  @if (type == QuestionOptionTypes.Hire) {
+    <span [class]="questionOptionClasses" (click)="hire()">{{'components.dialogs.andre-bot-dialog.we-like-to-hire-you' | translate}}</span>
+  }
+  @if (type == QuestionOptionTypes.Message) {
+    <span [class]="questionOptionClasses" (click)="sendMessage()">{{'components.dialogs.andre-bot-dialog.send-a-message' | translate}}</span>
+  }
+  @if (type == QuestionOptionTypes.Options) {
+    <span [class]="questionOptionClasses" (click)="showOptions()">{{'components.dialogs.andre-bot-dialog.see-other-options' | translate}}</span>
+  }
 </ng-template>
