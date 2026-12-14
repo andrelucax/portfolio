@@ -32,6 +32,10 @@
 	}
 
 	.experience-card {
+		.experience-link {
+			color: inherit;
+		}
+
 		@media (max-width: 991px) {
 			.experience-link {
 				color: mat.m2-get-color-from-palette(map.get($color-config, 'primary'), 500);
