@@ -1,9 +1,10 @@
-import { AfterViewInit, Component, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-experience',
     templateUrl: './experience.component.html',
     styleUrl: './experience.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ExperienceComponent implements AfterViewInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { Overlay, OverlayContainer } from '@angular/cdk/overlay';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSidenav, MatSidenavContent } from '@angular/material/sidenav';
 import { AndreBotDialogComponent } from '../dialogs/andre-bot-dialog/andre-bot-dialog.component';
@@ -12,6 +12,7 @@ const widthThreshold: number = 767;
     selector: 'app-layout',
     templateUrl: './layout.component.html',
     styleUrl: './layout.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LayoutComponent implements OnInit {

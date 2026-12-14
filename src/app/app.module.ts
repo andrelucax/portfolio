@@ -12,7 +12,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { HomeComponent } from './components/home/home.component';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MatMenuModule } from '@angular/material/menu';
 import { SvgIconStartupService } from './services/svg-icon-startup.service';
@@ -72,7 +72,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 				deps: [ConsoleGreetingsService],
 				multi: true,
 			},
-			provideHttpClient(withInterceptorsFromDi()),
+			provideHttpClient(withXhr(), withInterceptorsFromDi()),
 		]
 })
 export class AppModule { }
