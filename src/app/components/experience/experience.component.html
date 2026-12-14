@@ -37,11 +37,11 @@
 			companyExperience: 'components.experience.companhia-da-terra-experience' | translate,
 			technologies: ['Django', 'React Native'],
 		}"></ng-container>
-		<div class="d-flex experience-card p-2 view-full-resume" (click)="goToFullResume()">
+		<a class="d-flex experience-card p-2 view-full-resume" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
 			<div class="experience">
-				<h2><span class="experience-link">{{'components.experience.view-full-resume' | translate}}<mat-icon class="ms-2 link-icon">call_made</mat-icon></span></h2>
+				<h2><span class="experience-link">{{'components.experience.view-full-resume' | translate}}<mat-icon aria-hidden="true" class="ms-2 link-icon">call_made</mat-icon></span></h2>
 			</div>
-		</div>
+		</a>
 	</div>
 	<div class="col-lg-6 d-lg-block d-none">
 		<div class="d-flex align-items-center justify-content-center">
@@ -86,7 +86,7 @@
 	let-companyExperience="companyExperience"
 	let-technologies="technologies"
 >
-	<div class="d-none d-lg-flex experience-card p-2" (click)="goToCompany(companyUrl)">
+	<a class="d-none d-lg-flex experience-card p-2" [href]="companyUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="role + ' - ' + companyName">
 		<div class="me-3">
 			<span class="experience-period">
 				{{periodStart}}
@@ -96,14 +96,13 @@
 			</span>
 		</div>
 		<div class="experience">
-			<h2>{{role}} · <span class="experience-link">{{companyName}}<mat-icon
-						class="ms-2 link-icon">call_made</mat-icon></span></h2>
+			<h2>{{role}} · <span class="experience-link">{{companyName}}<mat-icon aria-hidden="true" class="ms-2 link-icon">call_made</mat-icon></span></h2>
 			<span>{{companyExperience}}</span>
 			<mat-chip-set>
 				<mat-chip class="bg-primary" *ngFor="let tech of technologies">{{tech}}</mat-chip>
 			</mat-chip-set>
 		</div>
-	</div>
+	</a>
 	<div class="d-flex d-lg-none experience-card p-2">
 		<div class="me-3">
 			<span class="experience-period">
@@ -114,8 +113,7 @@
 			</span>
 		</div>
 		<div class="experience">
-			<h2>{{role}} · <span class="experience-link" (click)="goToCompany(companyUrl)">{{companyName}}<mat-icon
-						class="ms-2 link-icon">call_made</mat-icon></span></h2>
+			<h2>{{role}} · <a class="experience-link" [href]="companyUrl" target="_blank" rel="noopener noreferrer">{{companyName}}<mat-icon aria-hidden="true" class="ms-2 link-icon">call_made</mat-icon></a></h2>
 			<span>{{companyExperience}}</span>
 			<mat-chip-set>
 				<mat-chip class="bg-primary" *ngFor="let tech of technologies">{{tech}}</mat-chip>
