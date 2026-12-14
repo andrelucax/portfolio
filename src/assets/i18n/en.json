@@ -27,7 +27,8 @@
 			}
 		},
 		"home": {
-			"tech-lead": "Tech Lead | Software Engineer.",
+			"tech-lead": "Tech Lead",
+			"software-engineer": "Software Engineer",
 			"hello-i-am": "Hi, my name is André Pinto and I'm a creative and independent software developer from Brazil."
 		},
 		"header": {

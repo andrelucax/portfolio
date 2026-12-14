@@ -5,7 +5,8 @@
 
 .role-text {
 	font-size: 73px;
-	word-spacing: 100vw;
+	line-height: 1.1;
+	text-align: left;
 
 	@media (max-width: 1200px) {
 		font-size: 53px;
@@ -17,8 +18,24 @@
 
 	@media (max-width: 767px) {
 		font-size: 23px;
-		word-spacing: inherit;
-		text-align: center;
+	}
+}
+
+.role-subtitle {
+	font-size: 32px;
+	line-height: 1.2;
+	text-align: left;
+
+	@media (max-width: 1200px) {
+		font-size: 28px;
+	}
+
+	@media (max-width: 1000px) {
+		font-size: 23px;
+	}
+
+	@media (max-width: 767px) {
+		font-size: 19px;
 	}
 }
 
