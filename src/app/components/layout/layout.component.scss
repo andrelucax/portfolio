@@ -1,5 +1,13 @@
 $headerHeight: 64px;
 
+.app-theme {
+	min-height: 100vh;
+}
+
+.sidenav-container {
+	min-height: 100vh;
+}
+
 .header {
 	top: 0;
 	z-index: 99;
