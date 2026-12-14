@@ -29,7 +29,7 @@ export class LayoutComponent implements OnInit {
 	screenWidth: number;
 
 	get supportedLangs() {
-		return this.translate.langs;
+		return this.translate.getLangs();
 	}
 
 	constructor(

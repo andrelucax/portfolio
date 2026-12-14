@@ -32,11 +32,11 @@ export class HeaderComponent {
 	isBotDialogOpen: boolean;
 
 	get supportedLangs() {
-		return this.translate.langs;
+		return this.translate.getLangs();
 	}
 
 	get currentLang() {
-		return this.translate.currentLang;
+		return this.translate.currentLang();
 	}
 
 	constructor(

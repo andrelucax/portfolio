@@ -3,7 +3,6 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { LayoutComponent } from './components/layout/layout.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -11,9 +10,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { HeaderComponent } from './components/header/header.component';
 import { HomeComponent } from './components/home/home.component';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TranslateDirective, TranslatePipe, provideTranslateService } from '@ngx-translate/core';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MatMenuModule } from '@angular/material/menu';
 import { SvgIconStartupService } from './services/svg-icon-startup.service';
 import { TranslateStartupService } from './services/translate-startup.service';
@@ -22,11 +21,6 @@ import { MatChipsModule } from '@angular/material/chips';
 import { ConsoleGreetingsService } from './services/console-greetings.service';
 import { MatDialogModule } from '@angular/material/dialog';
 import { AndreBotDialogComponent } from './components/dialogs/andre-bot-dialog/andre-bot-dialog.component';
-
-// AoT requires an exported function for factories
-export function HttpLoaderFactory(http: HttpClient) {
-	return new TranslateHttpLoader(http);
-}
 
 @NgModule({
 	declarations: [
@@ -46,14 +40,17 @@ export function HttpLoaderFactory(http: HttpClient) {
 		MatMenuModule,
 		MatChipsModule,
 		MatDialogModule,
-		TranslateModule.forRoot({
-			loader: {
-				provide: TranslateLoader,
-				useFactory: HttpLoaderFactory,
-				deps: [HttpClient],
-			},
-		})], providers: [
-			provideAnimationsAsync(),
+		TranslatePipe,
+		TranslateDirective,
+	], providers: [
+			provideTranslateService({
+				loader: provideTranslateHttpLoader({
+					prefix: './assets/i18n/',
+					suffix: '.json',
+					failOnError: true,
+				}),
+				fallbackLang: 'en',
+			}),
 			{
 				provide: APP_INITIALIZER,
 				useFactory: (s: SvgIconStartupService) => () => s.init(),
