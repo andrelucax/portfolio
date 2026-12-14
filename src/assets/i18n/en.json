@@ -27,7 +27,7 @@
 			}
 		},
 		"home": {
-			"fullstack-developer": "Fullstack Developer.",
+			"tech-lead": "Tech Lead | Software Engineer.",
 			"hello-i-am": "Hi, my name is André Pinto and I'm a creative and independent software developer from Brazil."
 		},
 		"header": {
@@ -36,11 +36,13 @@
 		"experience": {
 			"experience": "Experience",
 			"present": "Present",
-			"fullstack-developer": "Fullstack Developer",
-			"internship-student": "Internship Student",
-			"lacuna-software-experience": "Developed software for registration authorities following Brazil, Cape Verde and Paraguay standards, engaging in all stages of development, from requirement gathering and analysis to client meetings, database modeling, backend, frontend, and testing. Implemented various features including video conferencing, biometric data collection, digital certificate issuance, digital signature, and automatic email sending. Established unit, integration, and end-to-end testing standards adopted as the company's project basis. Contributed to existing projects by developing new functions, maintenance, code improvements and bug fixes. Designed a standard for multi-tenant applications and created a real-time communication system for biometric authentication validation, including liveness verification. Additionally, updated .NET and Angular frameworks for various systems, including the company's foundational project.",
-			"tribunal-de-contas-da-uniao-experience": "Developed new applications and maintained existing ones, enhancing team performance and transparency.",
-			"companhia-da-terra-experience": "Developed a companion app for the pet shop, enabling customers to receive reminders for their pets medications and vaccines, thereby increasing store sales and improving pets lives.",
+			"tech-lead": "Tech Lead",
+			"fullstack-developer": "Full Stack Developer",
+			"internship-student": "Intern",
+			"lacuna-software-tech-lead-experience": "Led the continued development of the registration authority platform and made the technical decisions that guided its implementation. Analyzed new regulations issued by Brazil's National Institute of Information Technology (ITI) and implemented the resulting changes. Provided day-to-day technical guidance to team members, helped them resolve implementation questions, and reviewed and approved their pull requests. Met with clients and maintained regular communication to gather feedback, and supported the project by investigating reported issues and implementing fixes.",
+			"lacuna-software-fullstack-experience": "Built a registration authority platform from the ground up for use in Brazil, Cape Verde, and Paraguay, implementing features for video conferencing, biometric data collection, digital certificate issuance, digital signatures, and automated email notifications. Contributed to the company's core projects, which underpin its other products, and helped establish shared standards for unit, integration, and end-to-end testing. Developed a multi-tenant application, upgraded legacy systems to newer versions of .NET and Angular, and contributed to biometric authentication projects involving liveness detection.",
+			"tribunal-de-contas-da-uniao-experience": "Developed new applications and maintained existing ones, helping improve team productivity and transparency.",
+			"companhia-da-terra-experience": "Developed a companion app for a pet shop that reminded customers when their pets were due for medication or vaccinations, helping increase store sales and improve pet care.",
 			"view-full-resume": "View full resume"
 		},
 		"layout": {
