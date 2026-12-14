@@ -94,6 +94,7 @@ export class LayoutComponent implements OnInit {
 
 	changeLang(lang: string) {
 		this.translate.use(lang);
+		document.documentElement.lang = lang;
 		sessionStorage.setItem(Constants.preferredLangSessionStorageKey, lang);
 	}
 

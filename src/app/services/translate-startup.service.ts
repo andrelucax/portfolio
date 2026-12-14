@@ -16,10 +16,11 @@ export class TranslateStartupService {
 		this.translate.setDefaultLang('en');
 
 		const preferredLang = sessionStorage.getItem(Constants.preferredLangSessionStorageKey) ?? this.translate.getBrowserLang();
-		if (preferredLang && this.translate.langs.includes(preferredLang)) {
-			this.translate.use(preferredLang);
-		} else {
-			this.translate.use(this.translate.defaultLang);
-		}
+		const activeLang = preferredLang && this.translate.langs.includes(preferredLang)
+			? preferredLang
+			: this.translate.defaultLang;
+
+		this.translate.use(activeLang);
+		document.documentElement.lang = activeLang;
 	}
 }
