@@ -1,5 +1,13 @@
 import { Overlay, OverlayContainer } from '@angular/cdk/overlay';
 import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { HeaderComponent } from '../header/header.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSidenav, MatSidenavContent } from '@angular/material/sidenav';
 import { AndreBotDialogComponent } from '../dialogs/andre-bot-dialog/andre-bot-dialog.component';
@@ -13,7 +21,7 @@ const widthThreshold: number = 767;
     templateUrl: './layout.component.html',
     styleUrl: './layout.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterOutlet, TranslatePipe, MatSidenavModule, MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule, HeaderComponent]
 })
 export class LayoutComponent implements OnInit {
 

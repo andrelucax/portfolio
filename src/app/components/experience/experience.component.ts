@@ -1,11 +1,15 @@
 import { AfterViewInit, Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
     selector: 'app-experience',
     templateUrl: './experience.component.html',
     styleUrl: './experience.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgTemplateOutlet, TranslatePipe, MatIconModule, MatChipsModule]
 })
 export class ExperienceComponent implements AfterViewInit, OnDestroy {
 

@@ -1,11 +1,17 @@
 import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @Component({
     selector: 'app-andre-bot-dialog',
     templateUrl: './andre-bot-dialog.component.html',
     styleUrl: './andre-bot-dialog.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgTemplateOutlet, TranslatePipe, MatToolbarModule, MatIconModule, MatButtonModule, MatDialogModule]
 })
 export class AndreBotDialogComponent implements OnInit {
 
