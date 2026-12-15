@@ -37,7 +37,7 @@
 			companyExperience: 'components.experience.companhia-da-terra-experience' | translate,
 			technologies: ['Django', 'React Native'],
 		}"></ng-container>
-    <a class="d-flex experience-card p-2 view-full-resume" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
+    <a class="d-flex experience-card p-2 view-full-resume" [href]="resumeUrl" target="_blank" rel="noopener noreferrer">
       <div class="experience">
         <h2><span class="experience-link">{{'components.experience.view-full-resume' | translate}}<mat-icon aria-hidden="true" class="ms-2 link-icon">call_made</mat-icon></span></h2>
       </div>

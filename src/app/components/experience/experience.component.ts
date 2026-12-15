@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 
@@ -12,6 +13,11 @@ import { MatChipsModule } from '@angular/material/chips';
     imports: [NgTemplateOutlet, TranslatePipe, MatIconModule, MatChipsModule]
 })
 export class ExperienceComponent implements AfterViewInit, OnDestroy {
+	constructor(private translate: TranslateService) { }
+
+	get resumeUrl(): string {
+		return `assets/resume-${this.translate.currentLang() || 'en'}.pdf`;
+	}
 
 	anchorX: number;
 	anchorY: number;
